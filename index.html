@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pencatat Keuangan</title>
+  <meta name="description" content="Catat pemasukan dan pengeluaran harian. Data tersimpan di browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1>Pencatat Keuangan</h1>
+    <p>Catat pemasukan dan pengeluaran. Data tersimpan di browser ini.</p>
+  </header>
+
+  <section class="balance" aria-labelledby="saldo-label">
+    <p id="saldo-label" class="label">Saldo saat ini</p>
+    <p id="balance" class="amount">Rp0</p>
+    <div class="split" role="img" aria-label="Perbandingan pemasukan dan pengeluaran">
+      <span id="bar-in"></span><span id="bar-out"></span>
+    </div>
+    <div class="totals">
+      <div><span class="dot in"></span>Pemasukan <strong id="total-in">Rp0</strong></div>
+      <div><span class="dot out"></span>Pengeluaran <strong id="total-out">Rp0</strong></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <form id="form" class="card" novalidate>
+      <h2>Tambah transaksi</h2>
+
+      <div class="type" role="radiogroup" aria-label="Jenis transaksi">
+        <label><input type="radio" name="type" value="expense" checked><span>Pengeluaran</span></label>
+        <label><input type="radio" name="type" value="income"><span>Pemasukan</span></label>
+      </div>
+
+      <label class="field">Keterangan
+        <input id="desc" type="text" maxlength="60" placeholder="Contoh: makan siang" required>
+      </label>
+      <label class="field">Jumlah (Rp)
+        <input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="25000" required>
+      </label>
+      <div class="row">
+        <label class="field">Kategori
+          <select id="category"></select>
+        </label>
+        <label class="field">Tanggal
+          <input id="date" type="date" required>
+        </label>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+      <button class="btn" type="submit">Simpan transaksi</button>
+    </form>
+
+    <section class="card" aria-labelledby="riwayat">
+      <div class="list-head">
+        <h2 id="riwayat">Riwayat</h2>
+        <div class="filters" role="group" aria-label="Filter riwayat">
+          <button type="button" class="chip active" data-filter="all">Semua</button>
+          <button type="button" class="chip" data-filter="income">Masuk</button>
+          <button type="button" class="chip" data-filter="expense">Keluar</button>
+        </div>
+      </div>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty" hidden>Belum ada transaksi. Isi formulir di samping untuk mulai mencatat.</p>
+      <button id="clear" class="link-btn" type="button">Hapus semua data</button>
+    </section>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
